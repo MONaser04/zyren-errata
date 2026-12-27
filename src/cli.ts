@@ -179,7 +179,12 @@ async function main() {
     if (!url) throw new Error("Failed to mint bootstrap nonce");
     console.log(`Opening authenticated dashboard: ${url}`);
     if (process.platform === "win32") {
-      spawn("cmd", ["/c", "start", "", url], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+      // rundll32 passes the exact URL verbatim to the default browser with zero cmd.exe '=' or '&' mangling
+      spawn("rundll32.exe", ["url.dll,FileProtocolHandler", url], {
+        detached: true,
+        stdio: "ignore",
+        windowsHide: true,
+      }).unref();
     } else if (process.platform === "darwin") {
       spawn("open", [url], { detached: true, stdio: "ignore" }).unref();
     } else {
