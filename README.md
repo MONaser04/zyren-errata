@@ -99,7 +99,7 @@ flowchart TB
 
 ## Verified Empirical Benchmarks
 
-Before writing production code, every core subsystem was empirically benchmarked on **Windows 11 x64 (`AMD Ryzen 5 4600H` 6C/12T, Node.js `v26.12.1`)** with zero mocked vectors or simulated latencies (see [PHASE0_RESULTS.md](PHASE0_RESULTS.md) and [PHASE0_P9_RESULTS.md](PHASE0_P9_RESULTS.md)).
+Before writing production code, every core subsystem was empirically benchmarked on **Windows 11 x64 (`AMD Ryzen 5 4600H` 6C/12T, Node.js `v26.12.1`)** with zero mocked vectors or simulated latencies (see [PHASE0_RESULTS.md](docs/benchmarks/PHASE0_RESULTS.md) and [PHASE0_P9_RESULTS.md](docs/benchmarks/PHASE0_P9_RESULTS.md)).
 
 ### Core Engine, Concurrency & Security (`P0-1..P0-8` — 8/8 PASS)
 
@@ -217,10 +217,11 @@ zyren-errata/
 │   └── hooks/opencode_plugin.js# Native OpenCode anti-forgetting guardrail plugin
 ├── public/                     # Self-hosted ŽYREN FRAME 2-view dashboard (zero innerHTML, strict CSP)
 ├── tests/                      # 5-phase automated Vitest suite (12/12 passing, including live ONNX E2E)
-├── CORE_IDEA.md                # Non-technical core vision & requirements
-├── PLAN.md                     # Final hardened v3.1 architectural specification
-├── PHASE0_RESULTS.md           # Empirical P0-1..P0-8 Windows benchmark report
-└── PHASE0_P9_RESULTS.md        # Empirical P0-9 local INT8 ONNX & reranker benchmark report
+└── docs/
+    ├── architecture/           # CORE_IDEA.md & PLAN.md (hardened v3.1 specification)
+    ├── benchmarks/             # Empirical Phase 0 & P0-9 local ONNX benchmark reports
+    ├── reviews/                # 3-round independent architecture & readiness critic reviews
+    └── assets/                 # Dashboard visual preview assets
 ```
 
 ---

@@ -5,12 +5,13 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { installModels } from "../src/ml/manifest.js";
+import { resolvePaths } from "../src/config.js";
 import { startDaemon, type DaemonHandle } from "../src/daemon.js";
 import { pipeRequest } from "../src/client.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "..");
-const SEED_MODELS = resolve(REPO_ROOT, "phase0-verification", "p0-9", ".models");
+const SEED_MODELS = resolvePaths().modelsDir;
 
 const handles: DaemonHandle[] = [];
 const tempDirs: string[] = [];
