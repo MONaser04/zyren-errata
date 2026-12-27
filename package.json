@@ -1,0 +1,32 @@
+{
+  "name": "zyren-errata",
+  "version": "1.0.0",
+  "description": "ŽYREN Errata — Standalone local-first, cross-agent contextual failure and anti-pattern registry.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "zyren-errata": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:p1": "vitest run tests/phase1_core.test.ts",
+    "test:p2": "vitest run tests/phase2_retrieval.test.ts",
+    "test:p3": "vitest run tests/phase3_daemon_mcp.test.ts",
+    "test:p4": "vitest run tests/phase4_dashboard_hooks.test.ts",
+    "test:p5": "vitest run tests/phase5_e2e_live.test.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "onnxruntime-node": "^1.31.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

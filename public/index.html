@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŽYREN Errata — Contextual Failure &amp; Anti-Pattern Registry</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-blueprint-grid">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#0B101E" stroke="#6366F1" stroke-opacity="0.45" />
+        <polygon points="15,7 20,12 25,7 22.5,7 20,9.5 17.5,7" fill="#8B5CF6" />
+        <polygon points="11,13 29,13 29,17 17,27 29,27 29,31 11,31 11,27 23,17 11,17" fill="#F8FAFC" />
+        <polygon points="29,17 29,21 20,27 17,27" fill="#6366F1" />
+      </svg>
+      <div>
+        <div class="brand-title">ŽYREN ERRATA</div>
+        <div class="brand-sub">Sovereign Local-First Contextual Failure Registry</div>
+      </div>
+    </div>
+    <div class="status-pills" id="status-pills"></div>
+  </header>
+
+  <main class="shell">
+    <section class="metrics-strip" id="metrics-strip"></section>
+
+    <div class="grid-2">
+      <section class="frame-card">
+        <div class="card-head">
+          <h2>Errata Vault &amp; Curation</h2>
+          <div class="tabs" id="vault-tabs">
+            <button type="button" class="tab active" data-filter="active">Active</button>
+            <button type="button" class="tab" data-filter="pending_promotion">Pending Promotion</button>
+            <button type="button" class="tab" data-filter="stale">Stale</button>
+            <button type="button" class="tab" data-filter="archived">Archived</button>
+            <button type="button" class="tab" data-filter="candidates">Candidates</button>
+          </div>
+        </div>
+        <div class="list-body" id="vault-list"></div>
+      </section>
+
+      <section class="frame-card">
+        <div class="card-head">
+          <h2>Live Interception &amp; Retrieval Strip</h2>
+          <span class="sse-badge" id="sse-badge">Connecting…</span>
+        </div>
+        <div class="activity-body" id="activity-list"></div>
+        <details class="raw-drawer">
+          <summary>Auxiliary Raw Health &amp; Worker Diagnostics</summary>
+          <pre id="raw-health"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

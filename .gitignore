@@ -1,0 +1,14 @@
+node_modules/
+dist/
+phase0-verification/
+*.db
+*.db-wal
+*.db-shm
+*.onnx
+.token
+curl-auth.cfg
+runtime.json
+daemon.spawn.lock
+*.log
+.DS_Store
+Thumbs.db
