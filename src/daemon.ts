@@ -228,7 +228,7 @@ export async function startDaemon(opts?: {
       "Content-Type": mime,
       "Content-Security-Policy": CSP_HEADER,
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": ext === ".woff2" ? "public, max-age=31536000, immutable" : "no-store",
+      "Cache-Control": ext === ".woff2" || ext === ".png" ? "public, max-age=31536000, immutable" : "no-store",
     });
     res.end(buf);
     return true;
@@ -279,8 +279,16 @@ export async function startDaemon(opts?: {
         return;
       }
 
-      // --- 3. Static Dashboard Files (GET /, /styles.css, /app.js, /fonts/*) ---
-      if (!isPipe && method === "GET" && (pathname === "/" || pathname === "/styles.css" || pathname === "/app.js" || pathname.startsWith("/fonts/"))) {
+      // --- 3. Static Dashboard Files (GET /, /styles.css, /app.js, /fonts/*, /brand/*) ---
+      if (
+        !isPipe &&
+        method === "GET" &&
+        (pathname === "/" ||
+          pathname === "/styles.css" ||
+          pathname === "/app.js" ||
+          pathname.startsWith("/fonts/") ||
+          pathname.startsWith("/brand/"))
+      ) {
         if (serveStaticAsset(pathname, res)) return;
       }
 

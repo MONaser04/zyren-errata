@@ -80,11 +80,16 @@ describe("Phase 4: ŽYREN FRAME Dashboard CSP/Zero-innerHTML Audit & Harness Hoo
     const root = await httpReq(port, "GET", "/");
     expect(root.status).toBe(200);
     expect(root.headers["content-security-policy"]).toContain("script-src 'self'");
-    expect(root.text).toContain("ŽYREN ERRATA");
+    expect(root.text).toContain("ŽYREN");
+    expect(root.text).toContain("/brand/zyren-mark-2d.png");
 
     const font = await httpReq(port, "GET", "/fonts/space-grotesk-latin.woff2");
     expect(font.status).toBe(200);
     expect(font.headers["content-type"]).toBe("font/woff2");
+
+    const logo = await httpReq(port, "GET", "/brand/zyren-mark-2d.png");
+    expect(logo.status).toBe(200);
+    expect(logo.headers["content-type"]).toBe("image/png");
   });
 
   it("verifies Antigravity SessionStart, PreInvocation anti-forgetting cadence, PostToolUse capture & passive recovery, and Claude Code hooks", async () => {

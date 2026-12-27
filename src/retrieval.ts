@@ -27,18 +27,43 @@ export function buildFtsQuery(raw: string): string {
   return uniq.map((t) => `"${t}"`).join(" OR ");
 }
 
+function formatNamedSpec(items: unknown, sep: string): string[] {
+  if (typeof items === "string" && items.trim()) return [items.trim()];
+  if (!Array.isArray(items)) return [];
+  const out: string[] = [];
+  for (const item of items) {
+    if (typeof item === "string" && item.trim()) {
+      out.push(item.trim());
+    } else if (item && typeof item === "object" && "name" in item) {
+      const rec = item as { name?: unknown; semver_range?: unknown };
+      const name = String(rec.name ?? "").trim();
+      const range = String(rec.semver_range ?? "").trim();
+      if (name) out.push(range ? `${name}${sep}${range}` : name);
+    }
+  }
+  return out;
+}
+
 function formatPredicatesBrief(preds: PredicatesSpec): { applies: string; excludes: string } {
   const pos: string[] = [];
-  if (preds.os_family && preds.os_family !== "any") pos.push(`os=${preds.os_family}`);
-  if (preds.shell && preds.shell !== "any") pos.push(`shell=${preds.shell}`);
-  if (preds.runtime?.length) pos.push(...preds.runtime.map((r) => `${r.name}${r.semver_range}`));
-  if (preds.packages?.length) pos.push(...preds.packages.map((p) => `${p.name}@${p.semver_range}`));
+  if (preds.os_family && preds.os_family !== "any") {
+    pos.push(`os=${Array.isArray(preds.os_family) ? preds.os_family.join(",") : preds.os_family}`);
+  }
+  if (preds.shell && preds.shell !== "any") {
+    pos.push(`shell=${Array.isArray(preds.shell) ? preds.shell.join(",") : preds.shell}`);
+  }
+  pos.push(...formatNamedSpec(preds.runtime, ""));
+  pos.push(...formatNamedSpec(preds.packages, "@"));
 
   const exc: string[] = [];
-  if (preds.exclude?.os_family?.length) exc.push(`os=${preds.exclude.os_family.join(",")}`);
-  if (preds.exclude?.shell?.length) exc.push(`shell=${preds.exclude.shell.join(",")}`);
-  if (preds.exclude?.runtime?.length) exc.push(...preds.exclude.runtime.map((r) => `${r.name}${r.semver_range}`));
-  if (preds.exclude?.packages?.length) exc.push(...preds.exclude.packages.map((p) => `${p.name}@${p.semver_range}`));
+  if (Array.isArray(preds.exclude?.os_family) && preds.exclude.os_family.length) {
+    exc.push(`os=${preds.exclude.os_family.join(",")}`);
+  }
+  if (Array.isArray(preds.exclude?.shell) && preds.exclude.shell.length) {
+    exc.push(`shell=${preds.exclude.shell.join(",")}`);
+  }
+  exc.push(...formatNamedSpec(preds.exclude?.runtime, ""));
+  exc.push(...formatNamedSpec(preds.exclude?.packages, "@"));
 
   return { applies: pos.join("; ") || "workspace", excludes: exc.join("; ") };
 }
